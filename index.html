@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>free fire all</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireRank | Rank Push Service</title>
+    <style>
+        /* --- STYLES --- */
+        :root {
+            --primary: #FF9900;
+            --dark: #1a1a1a;
+            --darker: #0f0f0f;
+            --insta: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        body { background-color: var(--darker); color: #f4f4f4; font-family: sans-serif; margin: 0; }
+        
+        nav { background: var(--dark); padding: 15px; border-bottom: 2px solid var(--primary); display: flex; justify-content: space-between; }
+        .logo { color: var(--primary); font-weight: bold; font-size: 1.5rem; text-transform: uppercase; }
+        
+        .hero { 
+            text-align: center; padding: 50px 20px; 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://wallpaperaccess.com/full/1216353.jpg');
+            background-size: cover; 
+        }
+        
+        .calculator { 
+            background: var(--dark); max-width: 400px; margin: 20px auto; padding: 25px; 
+            border-radius: 10px; border: 1px solid #333; 
+        }
+        
+        input, select { 
+            width: 100%; padding: 12px; margin: 8px 0 20px 0; 
+            background: #333; color: white; border: 1px solid #555; border-radius: 5px; 
+        }
+        
+        label { display: block; text-align: left; color: var(--primary); font-weight: bold; }
+        
+        .price { font-size: 2rem; margin: 20px 0; font-weight: bold; }
+        
+        .btn { 
+            background: var(--insta); color: white; width: 100%; padding: 15px; 
+            border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 1.1rem; 
+        }
+        .btn:hover { opacity: 0.9; }
+
+        /* Loading Spinner Animation */
+        .loader {
+            border: 4px solid #f3f3f3; border-top: 4px solid var(--primary);
+            border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite;
+            margin: 10px auto; display: none;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .footer { padding: 20px; text-align: center; color: #666; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">FireRank</div>
+    <div style="color:#0f0; font-weight:bold;">Online</div>
+</nav>
+
+<div class="hero">
+    <h1>Reach <span style="color:var(--primary)">Grandmaster</span></h1>
+    <p>Safe Duo Carry Service.</p>
+
+    <div class="calculator">
+        <label>Your Game Name (IGN)</label>
+        <input type="text" id="ign" placeholder="Example: Raistar_99">
+
+        <label>Current Rank</label>
+        <select id="currentRank" onchange="calc()">
+            <option value="0">Bronze</option>
+            <option value="1">Silver</option>
+            <option value="2">Gold</option>
+            <option value="3">Platinum</option>
+            <option value="4">Diamond</option>
+            <option value="5">Heroic</option>
+            <option value="6">Elite Heroic</option>
+            <option value="7">Master</option>
+            <option value="8">Elite Master</option>
+        </select>
+
+        <label>Desired Rank</label>
+        <select id="desiredRank" onchange="calc()">
+            <option value="1">Silver</option>
+            <option value="2">Gold</option>
+            <option value="3">Platinum</option>
+            <option value="4">Diamond</option>
+            <option value="5">Heroic</option>
+            <option value="6">Elite Heroic</option>
+            <option value="7">Master</option>
+            <option value="8">Elite Master</option>
+            <option value="9">Grandmaster</option>
+        </select>
+
+        <div class="price" id="priceText">₹0</div>
+
+        <div class="loader" id="spinner"></div>
+        <button class="btn" id="orderBtn" onclick="order()">DM on Instagram</button>
+        <p style="font-size:0.8rem; color:#aaa; margin-top:10px;">*Details will be saved securely.</p>
+    </div>
+</div>
+
+<div class="footer">© 2025 FireRank India</div>
+
+<script>
+    // --- SETTINGS ---
+    const instaUser = "freefire_rankpusher";
+    
+    // I have already pasted your link here:
+    const googleScriptURL = "https://script.google.com/macros/s/AKfycbxLiylbRx2o2qdouJMKBWw-6r9bQcY_e0YwZg1gq6QHogkan-MG1YNTJl0LUIDlD5QJ4g/exec"; 
+
+    const prices = { 0:25, 1:25, 2:30, 3:40, 4:50, 5:70, 6:75, 7:75, 8:100 };
+    const ranks = ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Heroic", "Elite Heroic", "Master", "Elite Master", "Grandmaster"];
+    let total = 0;
+
+    function calc() {
+        let c = parseInt(document.getElementById('currentRank').value);
+        let d = parseInt(document.getElementById('desiredRank').value);
+        let btn = document.getElementById('orderBtn');
+
+        if (c >= d) {
+            document.getElementById('priceText').innerHTML = "Invalid";
+            btn.style.opacity = "0.5";
+            btn.disabled = true;
+            return;
+        }
+
+        total = 0;
+        for (let i = c; i < d; i++) total += prices[i];
+        
+        document.getElementById('priceText').innerHTML = "₹" + total;
+        btn.style.opacity = "1";
+        btn.disabled = false;
+    }
+
+    // --- THIS IS THE FIXED ORDER FUNCTION ---
+    function order() {
+        let name = document.getElementById('ign').value;
+        if(name == "") { alert("Please enter your Name!"); return; }
+
+        let cRank = ranks[document.getElementById('currentRank').value];
+        let dRank = ranks[document.getElementById('desiredRank').value];
+
+        // 1. Show Loading
+        document.getElementById('spinner').style.display = 'block';
+        document.getElementById('orderBtn').style.display = 'none';
+
+        // 2. Prepare Data
+        let formData = new FormData();
+        formData.append('Name', name);
+        formData.append('Current Rank', cRank);
+        formData.append('Desired Rank', dRank);
+        formData.append('Price', "₹" + total);
+        // We send the date so Google Sheet knows when the order happened
+        formData.append('Date', new Date().toLocaleString());
+
+        // 3. Send to Google (With the Fix: mode 'no-cors')
+        fetch(googleScriptURL, { method: 'POST', body: formData, mode: 'no-cors'})
+            .then(() => { console.log("Sent"); })
+            .catch(error => console.error('Error!', error.message));
+
+        // 4. Open Instagram (Wait 1.5 seconds)
+        setTimeout(() => {
+            let msg = `Hello @${instaUser}, I want to order a rank boost.\nName: ${name}\nRank: ${cRank} -> ${dRank}\nPrice: ₹${total}\n\nIs a slot available?`;
+            
+            navigator.clipboard.writeText(msg).then(() => {
+                 window.open("https://instagram.com/" + instaUser, "_blank");
+            }).catch(() => {
+                 window.open("https://instagram.com/" + instaUser, "_blank");
+            });
+
+            // Reset UI
+            document.getElementById('spinner').style.display = 'none';
+            document.getElementById('orderBtn').style.display = 'block';
+        }, 1500);
+    }
+
+    calc(); // Run on load
+</script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
